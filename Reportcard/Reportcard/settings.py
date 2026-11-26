@@ -126,3 +126,19 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.gmail.com",
+            "port": 587,
+            "username": "chintan.tops@gmail.com",
+            "password": "dssv jfzd mmee nvph",
+            "use_tls": True,
+        },
+    },
+}
+
+DEFAULT_FROM_EMAIL = "chintan.tops@gmail.com"

@@ -50,8 +50,14 @@
                             <tr>
                                 <td class="text-center fw-semibold">{{ forloop.counter }}</td>
                                 <td class="fw-semibold"><a
-                                        href="{%url 'result'%}?stid={{student.id}}">{{student.name}}</a></td>
-                                <td>{{ student.email }}</td>
+                                        href="{%url 'result'%}?stid={{student.id}}&action=view">{{student.name}}</a></td>
+                                <td>{{ student.email }}
+
+                                    <a href="{%url 'result'%}?stid={{student.id}}&action=mail">SEND ON MAIL</a>
+
+                                </td>
+
+
                                 <td class="text-center">{{ student.age }}</td>
                                 <td>
                                     <span class="badge bg-info text-dark">

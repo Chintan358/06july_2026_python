@@ -1,7 +1,11 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from myapp.models import *
 from django.core.paginator import Paginator
 from django.db.models import Sum,Count,Q
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
+from django.conf import settings
 
 # Create your views here.
 def index(request):
@@ -15,6 +19,7 @@ def index(request):
 
 def result(request):
     id = request.GET['stid']
+    action = request.GET['action']
     marks = Result.objects.filter(student_id=id)
     
     
@@ -58,5 +63,23 @@ def result(request):
        
     
     
-    
-    return render(request,"result.html",{"marks":marks,"sum":sum,"pr":round(pr,2),"flag":count,"rank":rank})
+    if action=='view':
+        return render(request,"result.html",{"marks":marks,"sum":sum,"pr":round(pr,2),"flag":count,"rank":rank})
+    else:
+        
+        subject = "Annual Exam Result"
+        from_email = settings.DEFAULT_FROM_EMAIL
+        to = ["chintan.tops@gmail.com"]
+
+        # Render HTML content with dynamic context
+        html_content = render_to_string('result.html', {"marks":marks,"sum":sum,"pr":round(pr,2),"flag":count,"rank":rank})
+        
+        # Create plain-text fallback from the HTML
+        text_content = strip_tags(html_content)
+
+        # Create and send the email
+        msg = EmailMultiAlternatives(subject, text_content, from_email, to)
+        msg.attach_alternative(html_content, "text/html")
+        msg.send()
+        
+        return redirect("index")
