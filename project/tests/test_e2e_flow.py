@@ -32,6 +32,10 @@ class EcommerceEndToEndTests(APITestCase):
         }
         mock_verify.return_value = None
 
+        # 0. Root & Health Check
+        self.assertEqual(self.client.get(reverse("root")).status_code, status.HTTP_200_OK)
+        self.assertEqual(self.client.get(reverse("health-check")).status_code, status.HTTP_200_OK)
+
         # 1. Register
         reg_res = self.client.post(
             reverse("auth-register"),
